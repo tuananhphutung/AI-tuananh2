@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "The creator and user of the neural system",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "NeuralMemory": {
+      "title": "Neural Memory",
+      "description": "Stored chat history and neural status",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": { "type": "string", "enum": ["user", "ai"] },
+              "content": { "type": "string" },
+              "timestamp": { "type": "string", "format": "date-time" }
+            }
+          }
+        },
+        "status": {
+          "type": "object",
+          "properties": {
+            "activityLevel": { "type": "string" },
+            "signalFlow": { "type": "string" },
+            "focusArea": { "type": "string" },
+            "creatorBond": { "type": "number" }
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile data"
+    },
+    "/memories/{userId}": {
+      "schema": "NeuralMemory",
+      "description": "The core memory of the neural system for a specific user"
+    }
+  }
+}

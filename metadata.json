@@ -1,0 +1,5 @@
+{
+  "name": "TUẤN ANH 2 – NEURAL INTELLIGENCE SYSTEM",
+  "description": "A high-performance neural core simulation with 3D brain visualization and multi-brain architecture for strategic execution.",
+  "requestFramePermissions": ["camera", "microphone"]
+}
